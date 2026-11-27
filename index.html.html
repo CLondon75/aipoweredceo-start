@@ -225,7 +225,7 @@ h1 .hl{color:var(--teal)}
     <div class="hero">
       <img class="me" src="https://quiz.celesteangeliclondon.com/me-circle.jpg" width="180" height="180" alt="Celeste Angelic London">
       <p class="hello">Hi, I'm Celeste Angelic London.</p>
-      <p class="eyebrow">Certified Claude AI practitioner for caregiving moms</p>
+      <p class="eyebrow">Certified Claude AI practitioner for caregiving moms &amp; dads</p>
       <h1>Start where you <span class="hl">actually</span> are.</h1>
       <p class="lede">Six questions. About sixty seconds. I'll show you exactly where to start with Claude AI, based on your life right now, not someone else's.</p>
       <button class="btn btn-primary btn-lg start-btn">Start the quiz</button>
@@ -253,7 +253,7 @@ h1 .hl{color:var(--teal)}
         <li><span>We don't watch a demo. We set Claude up together for your business.</span></li>
         <li><span>Everything we build fits into the small pockets of time you really get.</span></li>
         <li><span>Brand new to AI? Perfect. We start from the very beginning.</span></li>
-        <li><span>Every mom who comes gets 15 minutes one on one with me after.</span></li>
+        <li><span>Everyone who comes gets 15 minutes one on one with me after.</span></li>
       </ul>
       <div class="next"><span class="pill-strong">Free</span> <span class="pill-strong" id="nextDate"></span></div>
       <div style="text-align:center;margin-top:22px">
@@ -321,7 +321,7 @@ h1 .hl{color:var(--teal)}
 <script>
 /* =====================================================================
    CONFIG
-   Two results only (Oct 30 2026): the free workshop and VIP.
+   Three results (Nov 27 2026): Substack, the free workshop and VIP.
    Change the workshop date and time here each month. Nothing else.
    ===================================================================== */
 var CONFIG = {
@@ -330,11 +330,12 @@ var CONFIG = {
      quiz (the day after the last workshop). Before that day it stays hidden. */
   workshopDates: [
     {date:"2026-11-21", show:"2026-10-01"},
-    {date:"2026-12-12", show:"2026-11-22"},
-    {date:"2027-01-09", show:"2026-12-13"}
+    {date:"2026-12-16", show:"2026-11-22"},
+    {date:"2027-01-09", show:"2026-12-17"}
   ],
-  workshopTime: "9 to 10 AM ET",
+  workshopTime: "12 noon to 1 PM ET",
   links: {
+    substack: "https://celesteangeliclondon.substack.com",
     workshop: "https://aipoweredceo-free-workshop.vercel.app/?from=quiz",
     vip:      "https://calendar.app.google/QhFDLjxmZt4m7Sns6"
   }
@@ -349,7 +350,7 @@ var Q = [
   h:"Be honest. There's no wrong answer here.",
   o:[
     {l:"I've never opened Claude or ChatGPT.", s:{workshop:3}, tell:"You haven't opened it yet"},
-    {l:"I've opened it, typed something, closed it again.", s:{workshop:3}, tell:"You've opened it and closed it again"},
+    {l:"I've opened it, typed something, closed it again.", s:{workshop:2,substack:1}, tell:"You've opened it and closed it again"},
     {l:"I use it a bit, but I'm winging it.", s:{workshop:1,vip:1}, tell:"You're using it, but winging it"},
     {l:"I use it most days and want real systems.", s:{vip:3}, tell:"You already use it most days"}
   ]
@@ -358,7 +359,7 @@ var Q = [
   t:"What does your caregiving life look like right now?",
   h:"Pick the one that's closest.",
   o:[
-    {l:"Young kids at home, and my hours come in pieces.", s:{workshop:1}, tell:"your hours come in pieces"},
+    {l:"Young kids at home, and my hours come in pieces.", s:{substack:1}, tell:"your hours come in pieces"},
     {l:"School-age kids, activities and a lot of driving.", s:{workshop:1}, tell:"you're always driving somewhere"},
     {l:"Kids and my parents. I'm caring in both directions.", s:{vip:1}, tell:"you're caring in both directions"},
     {l:"Someone who needs a lot of care, most days.", s:{workshop:1}, tell:"someone needs a lot of care most days"}
@@ -379,8 +380,8 @@ var Q = [
   h:"Think about the last thing you finished.",
   o:[
     {l:"Step by step, from the very beginning.", s:{workshop:3}, tell:"you like to start from the very beginning"},
-    {l:"Live, around other moms doing the same thing.", s:{workshop:3}, tell:"you learn best around other moms"},
-    {l:"On my own, when I get a quiet minute.", s:{workshop:2}, tell:"you learn on your own time"},
+    {l:"Live, around other parents doing the same thing.", s:{workshop:3}, tell:"you learn best around other parents"},
+    {l:"On my own, when I get a quiet minute.", s:{substack:3}, tell:"you learn on your own time"},
     {l:"Someone beside me, building it with me.", s:{vip:3}, tell:"you want someone building it with you"}
   ]
 },
@@ -388,9 +389,9 @@ var Q = [
   t:"Where are you with investing in your business?",
   h:"There's no wrong answer. Everyone starts somewhere.",
   o:[
-    {l:"I want to start free and see how Claude works first.", s:{workshop:3}, vipOk:false, tell:"you want to start free"},
-    {l:"Money is tight right now.", s:{workshop:3}, vipOk:false, tell:"money is tight right now"},
-    {l:"I'm not sure yet. I need to see what's possible.", s:{workshop:2}, vipOk:false, tell:"you want to see what's possible first"},
+    {l:"I want to start free and see how Claude works first.", s:{workshop:2,substack:2}, vipOk:false, tell:"you want to start free"},
+    {l:"Money is tight right now.", s:{substack:3}, vipOk:false, tell:"money is tight right now"},
+    {l:"I'm not sure yet. I need to see what's possible.", s:{workshop:2,substack:1}, vipOk:false, tell:"you want to see what's possible first"},
     {l:"I'm serious about growing toward six figures, and I'll invest in the right help.", s:{vip:5}, vipOk:true, tell:"you're serious about growing toward six figures"}
   ]
 },
@@ -398,8 +399,8 @@ var Q = [
   t:"How much time do you really have in a week?",
   h:"After school runs, appointments, dinner, all of it.",
   o:[
-    {l:"Ten minutes here and there.", s:{workshop:2}, tell:"you have ten minutes here and there"},
-    {l:"An hour, maybe.", s:{workshop:1}, tell:"you have about an hour a week"},
+    {l:"Ten minutes here and there.", s:{substack:2}, tell:"you have ten minutes here and there"},
+    {l:"An hour, maybe.", s:{workshop:2}, tell:"you have about an hour a week"},
     {l:"A few hours.", s:{vip:1}, tell:"you have a few hours a week"},
     {l:"I'll make the time. This matters.", s:{vip:2}, tell:"you'll make the time"}
   ]
@@ -429,6 +430,25 @@ workshop:{
   ],
   note:"Bring one task you're tired of doing. We'll set Claude up to handle it together."
 },
+substack:{
+tag:"Your next step",
+title:"Start with my free Substack.",
+sub:"One short Claude lesson a week, made to read in the pickup line and use the same day. Learn at your own pace, for free.",
+strip:"#78CFCD",
+price:'<span class="free">Free</span> <span class="qual">A new Claude lesson every week</span>',
+whatLabel:"What you get",
+list:[
+"A new Claude lesson every week, short enough for your 11 minutes.",
+"Copy-paste prompts you can use the same day.",
+"The AI Powered CEO Podcast.",
+"Free guides, like 11 Minutes in the Pickup Line.",
+"First word on my free live workshops."
+],
+ctas:[
+{l:"Subscribe free", u:"substack", k:"primary"}
+],
+note:"When you're ready to set Claude up live with me, my free workshop is the next step."
+},
 vip:{
   tag:"VIP · Application only",
   title:"Apply for VIP. Let's build it together.",
@@ -446,7 +466,7 @@ vip:{
   ctas:[
     {l:"Apply for VIP", u:"vip", k:"plum"}
   ],
-  note:"VIP is by application only, so every mom gets my full attention."
+  note:"VIP is by application only, so every client gets my full attention."
 }
 };
 
@@ -481,15 +501,17 @@ function render(){
 }
 
 /* VIP only if she said she's ready to invest (question 5) AND her answers
-   lean VIP. Everyone else goes to the free workshop. */
+   lean VIP. Otherwise the free workshop, or Substack if her answers lean
+   toward learning on her own, in small pieces, for free. */
 function score(){
-  var s = {workshop:0, vip:0}, vipOk = false;
+  var s = {workshop:0, vip:0, substack:0}, vipOk = false;
   picks.forEach(function(n, qi){
     var opt = Q[qi].o[n];
     if (opt.vipOk) vipOk = true;
     for (var k in opt.s) s[k] += opt.s[k];
   });
-  return (vipOk && s.vip >= s.workshop) ? "vip" : "workshop";
+  if (vipOk && s.vip >= s.workshop && s.vip >= s.substack) return "vip";
+  return (s.substack > s.workshop) ? "substack" : "workshop";
 }
 
 function whyLine(){
